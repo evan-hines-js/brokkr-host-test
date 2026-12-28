@@ -1,0 +1,10 @@
+name: Smoke
+on: [push, pull_request]
+jobs:
+  checkout:
+    runs-on: stock-general
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.CHECKOUT_TOKEN }}
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA" && test -f .github/workflows/smoke.yml
