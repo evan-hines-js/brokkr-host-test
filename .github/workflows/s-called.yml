@@ -1,0 +1,7 @@
+name: s-called
+on: workflow_call
+jobs:
+  inner:
+    if: github.actor != 'nobody'
+    runs-on: ubuntu-latest
+    steps: [{run: "true"}]

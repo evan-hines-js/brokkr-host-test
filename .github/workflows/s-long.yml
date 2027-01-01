@@ -1,0 +1,10 @@
+# Runs until it is cancelled.
+name: s-long
+on: workflow_dispatch
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - {name: Say, run: echo said}
+      - {name: Wait, run: sleep 900}
