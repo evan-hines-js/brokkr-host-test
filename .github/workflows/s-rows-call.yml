@@ -1,5 +1,0 @@
-# The matrix of s-rows, under a call.
-name: s-rows-call
-on: workflow_dispatch
-jobs:
-  call: {uses: ./.github/workflows/s-rows-called.yml}

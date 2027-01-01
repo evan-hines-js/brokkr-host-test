@@ -1,9 +1,0 @@
-# Two rows, one at a time: cancelled while the first runs, the second never has its turn.
-name: s-rows
-on: workflow_dispatch
-jobs:
-  rows:
-    strategy: {max-parallel: 1, matrix: {n: [1, 2]}}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps: [{run: sleep 900}]

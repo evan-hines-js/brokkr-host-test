@@ -1,8 +1,0 @@
-name: s-rows-called
-on: workflow_call
-jobs:
-  rows:
-    strategy: {max-parallel: 1, matrix: {n: [1, 2]}}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps: [{run: sleep 900}]

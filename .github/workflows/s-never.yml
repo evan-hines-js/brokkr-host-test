@@ -1,5 +1,0 @@
-# Never run: disabled and enabled.
-name: s-never
-on: workflow_dispatch
-jobs:
-  never: {runs-on: ubuntu-latest, steps: [{run: "true"}]}
