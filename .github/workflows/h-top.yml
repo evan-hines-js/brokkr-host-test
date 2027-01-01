@@ -1,7 +1,0 @@
-name: h top
-on: workflow_dispatch
-concurrency: {group: probe-h-top}
-jobs:
-  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}
-  b: {needs: a, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}
-  c: {uses: ./.github/workflows/h-two.yml}
