@@ -1,8 +1,0 @@
-on: [push, workflow_dispatch]
-jobs:
-  a:
-    runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 2
-      matrix: {n: [1, 2, 3, 4, 5]}
-    steps: [{run: sleep 40}]
