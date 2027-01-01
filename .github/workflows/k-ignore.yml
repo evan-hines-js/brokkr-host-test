@@ -1,0 +1,8 @@
+name: k-ignore
+on:
+  push:
+    paths-ignore: ['b/**']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps: [{run: echo}]
