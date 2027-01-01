@@ -1,0 +1,8 @@
+on: {pull_request: {types: [opened, synchronize, closed, edited]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'action=${{ github.event.action }} ref=${{ github.ref }} sha=${{ github.sha }} head=${{ github.event.pull_request.head.sha }} told=${{ github.event.pull_request.merge_commit_sha }} wf=${{ github.workflow_sha }} wref=${{ github.workflow_ref }}'
+      - uses: actions/checkout@v4
+      - run: git log -1 --format='at=%H parents=%P'; ls
