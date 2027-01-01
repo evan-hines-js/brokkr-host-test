@@ -1,0 +1,5 @@
+name: k needs case
+on: {push: {branches: [main]}}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}
+  b: {needs: A, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

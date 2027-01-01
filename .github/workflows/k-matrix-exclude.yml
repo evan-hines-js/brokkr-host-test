@@ -1,0 +1,7 @@
+name: k matrix exclude
+on: {push: {branches: [main]}}
+jobs:
+  a:
+    strategy: {matrix: {x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], y: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], exclude: [{x: 17}]}}
+    runs-on: no-such-runner
+    steps: [{run: 'true'}]

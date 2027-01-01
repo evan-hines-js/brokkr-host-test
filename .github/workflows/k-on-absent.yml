@@ -1,0 +1,3 @@
+name: k on absent
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

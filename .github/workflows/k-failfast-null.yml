@@ -1,0 +1,8 @@
+name: k failfast null
+on: {push: {branches: [main]}}
+jobs:
+  a:
+    strategy: {fail-fast: "${{ fromJSON('null') }}", matrix: {x: [1, 2]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: [{run: 'echo "Q_FF ${{ strategy.fail-fast }}"; [ ${{ matrix.x }} = 2 ] && sleep 60; exit 1'}]

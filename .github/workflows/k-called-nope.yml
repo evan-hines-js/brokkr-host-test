@@ -1,0 +1,6 @@
+name: k called nope
+on:
+  workflow_call:
+    outputs: {o: {value: "${{ jobs.nope.result }}"}}
+jobs:
+  w: {outputs: {none: ''}, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

@@ -1,0 +1,4 @@
+name: k timeout long
+on: {push: {branches: [main]}}
+jobs:
+  a: {timeout-minutes: 99999, runs-on: ubuntu-latest, steps: [{run: 'true'}]}

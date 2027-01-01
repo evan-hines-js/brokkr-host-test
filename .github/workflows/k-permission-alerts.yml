@@ -1,0 +1,5 @@
+name: k permission alerts
+on: {push: {branches: [main]}}
+permissions: {vulnerability-alerts: read}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

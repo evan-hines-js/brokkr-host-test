@@ -1,0 +1,4 @@
+name: k parallel zero
+on: {push: {branches: [main]}}
+jobs:
+  a: {strategy: {max-parallel: 0, matrix: {x: [1, 2]}}, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

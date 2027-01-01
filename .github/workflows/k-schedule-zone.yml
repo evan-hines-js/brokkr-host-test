@@ -1,0 +1,8 @@
+name: k schedule zone
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+      timezone: America/New_York
+  push: {branches: [main]}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{env: {E: "${{ toJSON(github.event) }}"}, run: 'date -u; echo "Q_Z $(echo "$E" | tr -d "\n " | cut -c1-200)"'}]}

@@ -1,0 +1,4 @@
+name: k run none
+on: {push: {branches: [main]}}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: }]}

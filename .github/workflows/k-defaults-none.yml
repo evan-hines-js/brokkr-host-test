@@ -1,0 +1,5 @@
+name: k defaults none
+on: {push: {branches: [main]}}
+defaults: {}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

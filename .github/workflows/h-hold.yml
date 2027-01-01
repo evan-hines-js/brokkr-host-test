@@ -1,5 +1,0 @@
-name: h hold
-on: {workflow_dispatch: {inputs: {group: {required: true}}}}
-concurrency: {group: '${{ inputs.group }}'}
-jobs:
-  hold: {runs-on: ubuntu-latest, timeout-minutes: 8, steps: [{run: sleep 300}]}

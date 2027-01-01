@@ -1,0 +1,5 @@
+name: k defaults top
+on: {push: {branches: [main]}}
+defaults: {run: {working-directory: "${{ github.event_name == 'push' && '/tmp' || '/' }}"}}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'echo "Q_D $PWD"'}]}

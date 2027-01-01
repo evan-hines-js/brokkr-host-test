@@ -1,0 +1,4 @@
+name: k null number
+on: {push: {branches: [main]}}
+jobs:
+  c: {uses: ./.github/workflows/k-called-inputs.yml, with: {n: "${{ fromJSON('null') }}"}}

@@ -1,0 +1,4 @@
+name: k timeout half
+on: {push: {branches: [main]}}
+jobs:
+  a: {timeout-minutes: 1.5, runs-on: ubuntu-latest, steps: [{run: 'true'}]}

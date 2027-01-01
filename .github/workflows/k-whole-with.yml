@@ -1,0 +1,4 @@
+name: k whole with
+on: {push: {branches: [main]}}
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{uses: actions/checkout@v4, with: "${{ fromJSON('{\"path\":\"p\"}') }}"}, {run: 'ls; echo Q_W with'}]}

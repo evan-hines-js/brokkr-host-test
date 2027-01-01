@@ -1,0 +1,4 @@
+name: k whole services
+on: {push: {branches: [main]}}
+jobs:
+  a: {services: "${{ fromJSON('{\"s\":{\"image\":\"redis:7\"}}') }}", runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'docker ps; echo Q_W services'}]}
