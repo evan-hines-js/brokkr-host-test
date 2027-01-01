@@ -1,8 +1,0 @@
-on: [push, workflow_dispatch]
-jobs:
-  c: {uses: ./.github/workflows/p-out-called.yml}
-  after:
-    needs: c
-    if: always()
-    runs-on: ubuntu-latest
-    steps: [{env: {ALL: '${{ toJSON(needs) }}'}, run: 'echo "Q_NEEDS=$(jq -c . <<< "$ALL")"'}]

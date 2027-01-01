@@ -1,6 +1,0 @@
-on: [push, workflow_dispatch]
-jobs:
-  a:
-    runs-on: ubuntu-latest
-    timeout-minutes: -1
-    steps: [{run: 'echo Q_RAN=yes; sleep 20; echo Q_ENDED=yes'}]

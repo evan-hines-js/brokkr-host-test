@@ -1,0 +1,9 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - id: long
+        timeout-minutes: -1
+        run: for i in $(seq 1 20); do echo "Q_BEAT=$i $(date +%s)"; sleep 30; done; echo Q_ENDED=yes
+      - {if: always(), run: 'echo "Q_STEP=${{ steps.long.outcome }}"'}

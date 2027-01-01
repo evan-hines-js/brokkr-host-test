@@ -1,9 +1,0 @@
-on: [push, workflow_dispatch]
-jobs:
-  a:
-    runs-on: ubuntu-latest
-    steps:
-      - {id: before, run: sleep 5, background: true}
-      - parallel:
-          - run: echo one
-          - wait: before
