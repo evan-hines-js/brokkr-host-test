@@ -1,0 +1,3 @@
+on: {push: {branches: [t-long]}}
+jobs:
+  j: {runs-on: ubuntu-latest, timeout-minutes: 8000, steps: [{run: echo ran}]}

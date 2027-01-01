@@ -1,0 +1,3 @@
+on: {push: {branches: [t-long]}}
+jobs:
+  s: {runs-on: ubuntu-latest, steps: [{run: echo ran, timeout-minutes: 400}, {run: echo ran, timeout-minutes: '${{ fromJSON(400) }}'}]}
