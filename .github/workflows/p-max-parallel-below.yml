@@ -1,0 +1,6 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    strategy: {max-parallel: -1, matrix: {n: [1, 2, 3, 4]}}
+    steps: [{run: 'echo Q_BEGAN=$(date +%s); sleep 40; echo Q_ENDED=$(date +%s)'}]

@@ -1,0 +1,10 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - parallel:
+          - {id: bad, run: exit 1, continue-on-error: true}
+          - {id: good, run: 'echo good'}
+      - env: {ALL: '${{ toJSON(steps) }}'}
+        run: echo "Q_STEPS=$(jq -c . <<< "$ALL") Q_JOB=${{ job.status }}"

@@ -1,0 +1,8 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - parallel:
+          - {run: 'date +%s; sleep 10; echo Q_ONE=$(date +%s)', background: false}
+          - {run: 'echo Q_TWO=$(date +%s)'}

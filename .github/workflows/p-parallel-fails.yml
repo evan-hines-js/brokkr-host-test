@@ -1,0 +1,12 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - parallel:
+          - {id: bad, run: exit 1}
+          - {id: good, run: 'sleep 5; echo v=1 >> "$GITHUB_OUTPUT"'}
+      - {run: 'echo Q_PLAIN=ran'}
+      - if: always()
+        env: {ALL: '${{ toJSON(steps) }}'}
+        run: echo "Q_STEPS=$(jq -c . <<< "$ALL") Q_JOB=${{ job.status }}"

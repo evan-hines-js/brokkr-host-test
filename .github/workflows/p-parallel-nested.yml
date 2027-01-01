@@ -1,0 +1,10 @@
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - parallel:
+          - run: echo outer
+          - parallel:
+              - run: echo inner
+              - run: echo inner two

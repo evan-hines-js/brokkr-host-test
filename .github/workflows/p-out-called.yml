@@ -1,0 +1,7 @@
+on:
+  workflow_call:
+    outputs:
+      number: {value: 7}
+      boolean: {value: true}
+jobs:
+  a: {runs-on: ubuntu-latest, steps: [{run: echo hi}]}

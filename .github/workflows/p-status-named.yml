@@ -1,0 +1,8 @@
+on: [push, workflow_dispatch]
+jobs:
+  ok: {runs-on: ubuntu-latest, steps: [{run: 'true'}]}
+  bad: {runs-on: ubuntu-latest, steps: [{run: 'false'}]}
+  a: {needs: [ok, bad], if: "success('ok')", runs-on: ubuntu-latest, steps: [{run: echo Q_A=ran}]}
+  b: {needs: [ok, bad], if: "failure('bad')", runs-on: ubuntu-latest, steps: [{run: echo Q_B=ran}]}
+  c: {needs: [ok, bad], if: "failure('ok')", runs-on: ubuntu-latest, steps: [{run: echo Q_C=ran}]}
+  d: {needs: [ok, bad], if: "success('ok') && github.ref != ''", runs-on: ubuntu-latest, steps: [{run: echo Q_D=ran}]}
