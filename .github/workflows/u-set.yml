@@ -1,0 +1,15 @@
+on: {push: {branches: [u-set]}}
+jobs:
+  perms: {runs-on: ubuntu-latest, permissions: {id-token: write, pull-requests: write, packages: read, contents: read}, steps: [{run: echo hi}]}
+  missing: {runs-on: ubuntu-latest, steps: [{run: echo one}, {uses: evan-hines-js/brokkr-host-test/none@n-act}, {if: always(), run: echo three}]}
+  service:
+    runs-on: ubuntu-latest
+    services: {web: {image: 'nginx:alpine'}}
+    steps: [{run: echo one}, {uses: evan-hines-js/brokkr-host-test/node@n-act}]
+  url:
+    runs-on: ubuntu-latest
+    environment: {name: probe, url: '${{ fromJSON(steps.a.outputs.b) }}'}
+    steps: [{id: a, run: 'echo "b={" >> "$GITHUB_OUTPUT"'}]
+  noshell: {runs-on: ubuntu-latest, steps: [{shell: 'nosuch {0}', run: echo one}, {if: always(), run: echo two}]}
+  python: {runs-on: ubuntu-latest, steps: [{shell: python, run: 'print("py")'}, {shell: 'perl {0}', run: 'print "pl\n";'}]}
+  badbox: {runs-on: ubuntu-latest, container: 'ghcr.io/evan-hines-js/none:none', steps: [{run: echo one}, {if: always(), run: echo two}]}
