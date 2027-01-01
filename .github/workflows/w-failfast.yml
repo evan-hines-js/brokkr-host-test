@@ -1,0 +1,14 @@
+name: w failfast
+on: {push: {branches: [main]}}
+jobs:
+  rows:
+    strategy: {max-parallel: 1, matrix: {ok: ['true', 'false', 'true 1', 'true 2']}}
+    uses: ./.github/workflows/leaf.yml
+    with: {ok: '${{ matrix.ok }}', sleep: '3'}
+  told:
+    needs: [rows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: 'echo "Q_NEEDS $(echo "$N" | tr -d "\n ")"'
+        env: {N: '${{ toJSON(needs) }}'}

@@ -1,0 +1,11 @@
+name: w rows
+on: {push: {branches: [main]}}
+jobs:
+  rows:
+    strategy: {max-parallel: 1, matrix: {n: [p, q, r]}}
+    uses: ./.github/workflows/leaf.yml
+    with: {n: '${{ matrix.n }}', sleep: '20'}
+  plain:
+    strategy: {max-parallel: 1, matrix: {n: [p, q]}}
+    runs-on: ubuntu-latest
+    steps: [{run: sleep 20}]

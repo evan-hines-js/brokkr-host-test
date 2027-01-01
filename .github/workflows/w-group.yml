@@ -1,0 +1,6 @@
+name: w group
+on: {push: {branches: [main]}}
+jobs:
+  one: {concurrency: {group: 'w-${{ github.run_id }}'}, uses: ./.github/workflows/leaf.yml, with: {sleep: '40'}}
+  pause: {runs-on: ubuntu-latest, steps: [{run: sleep 3}]}
+  two: {needs: pause, concurrency: {group: 'w-${{ github.run_id }}'}, uses: ./.github/workflows/leaf.yml}

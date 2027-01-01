@@ -1,0 +1,18 @@
+name: w again
+on: {push: {branches: [main]}}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    outputs: {none: '[]', list: '["p","q","r"]', groups: '["x","free"]', word: 'hello'}
+    steps: [{run: 'true'}]
+  plain:
+    needs: first
+    strategy: {fail-fast: false, matrix: {n: '${{ fromJSON(needs.first.outputs.list) }}'}}
+    runs-on: ubuntu-latest
+    steps: [{run: '[ "${{ matrix.n }}" != q ]'}]
+  rows:
+    needs: first
+    strategy: {fail-fast: false, matrix: {n: '${{ fromJSON(needs.first.outputs.list) }}'}}
+    uses: ./.github/workflows/leaf.yml
+    with: {ok: "[ '${{ matrix.n }}' != q ]", sleep: '1'}
+  last: {runs-on: ubuntu-latest, steps: [{run: 'true'}]}
