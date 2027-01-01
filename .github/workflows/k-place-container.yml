@@ -1,4 +1,0 @@
-name: k place container
-on: {push: {branches: [main]}}
-jobs:
-  a: {container: "alpine:${{ env.TAG }}", env: {TAG: '3'}, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{shell: sh, run: 'true'}]}

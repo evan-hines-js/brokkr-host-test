@@ -1,6 +1,0 @@
-name: k called fixed
-on:
-  workflow_call:
-    outputs: {o: {value: "fixed"}}
-jobs:
-  w: {outputs: {none: ''}, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

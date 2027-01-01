@@ -1,4 +1,0 @@
-name: k whole container
-on: {push: {branches: [main]}}
-jobs:
-  a: {container: "${{ fromJSON('{\"image\":\"alpine:3\",\"env\":{\"E\":\"e\"}}') }}", runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{shell: sh, run: 'echo "Q_W $E"'}]}

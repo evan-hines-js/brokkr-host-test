@@ -1,5 +1,0 @@
-name: k whole outputs
-on: {push: {branches: [main]}}
-jobs:
-  a: {outputs: "${{ fromJSON('{\"o\":\"v\"}') }}", runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}
-  b: {needs: a, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'echo "Q_W ${{ needs.a.outputs.o }}"'}]}

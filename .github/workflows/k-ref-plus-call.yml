@@ -1,4 +1,0 @@
-name: k ref plus call
-on: {push: {branches: [main]}}
-jobs:
-  c: {uses: 'actions/checkout/.github/workflows/test.yml@v1+build'}

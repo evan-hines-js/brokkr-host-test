@@ -1,0 +1,5 @@
+name: n-begun
+on: workflow_dispatch
+jobs:
+  first: {runs-on: ubuntu-latest, steps: [{run: echo hi}]}
+  next: {needs: first, concurrency: {group: probe-c}, runs-on: ubuntu-latest, steps: [{run: echo hi}]}

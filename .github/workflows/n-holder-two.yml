@@ -1,0 +1,4 @@
+name: n-holder-two
+on: workflow_dispatch
+jobs:
+  hold: {concurrency: {group: probe-d}, runs-on: ubuntu-latest, steps: [{run: sleep 240}]}

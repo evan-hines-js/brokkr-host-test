@@ -1,3 +1,0 @@
-name: k never valid
-on: {push: {branches: [main]}}
-jobs: {}

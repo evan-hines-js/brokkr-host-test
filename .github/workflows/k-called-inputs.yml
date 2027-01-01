@@ -1,6 +1,0 @@
-name: k called inputs
-on:
-  workflow_call:
-    inputs: {b: {type: boolean, default: true}, n: {type: number, default: 7}, s: {type: string, default: t}}
-jobs:
-  w: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'echo "Q_IN ${{ toJSON(inputs.b) }} ${{ toJSON(inputs.n) }} ${{ toJSON(inputs.s) }}"'}]}

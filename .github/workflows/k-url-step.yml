@@ -1,8 +1,0 @@
-name: k url step
-on: {push: {branches: [main]}}
-jobs:
-  a:
-    environment: {name: k-page, url: "https://example.com/${{ steps.s.outputs.p }}"}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps: [{id: s, run: 'echo p=here >> "$GITHUB_OUTPUT"'}]

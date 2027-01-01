@@ -1,4 +1,0 @@
-name: k on branches none
-on: {push: {branches: []}}
-jobs:
-  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

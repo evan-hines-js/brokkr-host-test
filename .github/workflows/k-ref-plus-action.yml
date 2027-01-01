@@ -1,4 +1,0 @@
-name: k ref plus action
-on: {push: {branches: [main]}}
-jobs:
-  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{uses: 'actions/checkout@v1+build'}]}

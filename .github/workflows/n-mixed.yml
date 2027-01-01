@@ -1,0 +1,5 @@
+name: n-mixed
+on: workflow_dispatch
+jobs:
+  queued: {runs-on: [self-hosted, no-such-runner], steps: [{run: echo hi}]}
+  held: {concurrency: {group: probe-d}, runs-on: ubuntu-latest, steps: [{run: echo hi}]}

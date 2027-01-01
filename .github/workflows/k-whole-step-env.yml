@@ -1,4 +1,0 @@
-name: k whole step env
-on: {push: {branches: [main]}}
-jobs:
-  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{env: "${{ fromJSON('{\"E\":\"e\"}') }}", run: 'echo "Q_W $E"'}]}

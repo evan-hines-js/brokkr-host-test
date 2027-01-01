@@ -1,4 +1,0 @@
-name: k place defaults
-on: {push: {branches: [main]}}
-jobs:
-  a: {defaults: {run: {working-directory: "${{ runner.temp }}"}}, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'echo "Q_D $PWD"'}]}

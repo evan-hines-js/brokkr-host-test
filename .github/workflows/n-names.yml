@@ -1,0 +1,7 @@
+name: n-names
+on: workflow_dispatch
+jobs:
+  a: {name: Same, runs-on: ubuntu-latest, steps: [{run: echo a}]}
+  b: {name: Same, runs-on: ubuntu-latest, steps: [{run: echo b}]}
+  c: {name: 'x\y*z?<q>|:"w', runs-on: ubuntu-latest, steps: [{run: echo c}]}
+  d: {name: 'long 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890', runs-on: ubuntu-latest, steps: [{run: echo d}]}
