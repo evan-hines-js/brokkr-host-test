@@ -1,0 +1,20 @@
+name: j-needs
+on: push
+jobs:
+  skipped: {if: false, runs-on: ubuntu-latest, steps: [{run: echo}]}
+  failed: {runs-on: ubuntu-latest, steps: [{run: exit 1}]}
+  good: {runs-on: ubuntu-latest, steps: [{run: echo}]}
+  b_always: {needs: skipped, if: always(), runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_plain: {needs: b_always, runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_true: {needs: b_always, if: true, runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_success: {needs: b_always, if: success(), runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_result: {needs: b_always, if: needs.b_always.result == 'success', runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_notfail: {needs: b_always, if: "!failure()", runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_notcancel: {needs: b_always, if: "!cancelled()", runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_failure: {needs: b_always, if: failure(), runs-on: ubuntu-latest, steps: [{run: echo}]}
+  c_both: {needs: [b_always, good], runs-on: ubuntu-latest, steps: [{run: echo}]}
+  d_plain: {needs: c_notcancel, runs-on: ubuntu-latest, steps: [{run: echo}]}
+  f_always: {needs: failed, if: always(), runs-on: ubuntu-latest, steps: [{run: echo}]}
+  g_plain: {needs: f_always, runs-on: ubuntu-latest, steps: [{run: echo}]}
+  g_notcancel: {needs: f_always, if: "!cancelled()", runs-on: ubuntu-latest, steps: [{run: echo}]}
+  g_failure: {needs: f_always, if: failure(), runs-on: ubuntu-latest, steps: [{run: echo}]}

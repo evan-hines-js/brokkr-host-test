@@ -1,0 +1,14 @@
+name: j-left
+on: push
+jobs:
+  left:
+    runs-on: ubuntu-latest
+    steps:
+      - {name: start, run: 'date +%s.%N; sleep 90 & echo started'}
+      - {name: after1, run: 'date +%s.%N; pgrep -a sleep || echo none'}
+      - {name: talks, run: 'date +%s.%N; (for i in $(seq 40); do echo late $i; sleep 1; done) & echo started'}
+      - {name: after2, run: 'date +%s.%N; sleep 20; pgrep -a sleep || echo none'}
+      - {name: nohup, run: 'nohup sleep 90 > /dev/null 2>&1 & echo started'}
+      - {name: after3, run: 'date +%s.%N; ps -ef | grep -c "[s]leep 90"'}
+      - {name: limited, timeout-minutes: 1, run: 'sleep 200 & echo started'}
+      - {name: after4, run: 'date +%s.%N'}
