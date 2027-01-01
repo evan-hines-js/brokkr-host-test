@@ -1,5 +1,0 @@
-name: p writes
-on: {push: {branches: [main]}}
-jobs:
-  some: {permissions: {contents: read, packages: write, issues: write}, runs-on: ubuntu-latest, steps: [{run: 'true'}]}
-  all: {permissions: write-all, runs-on: ubuntu-latest, steps: [{run: 'true'}]}

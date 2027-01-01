@@ -1,5 +1,0 @@
-name: e only
-on: {push: {branches: [main]}}
-concurrency: {group: 'only-${{ github.run_id }}'}
-jobs:
-  a: {concurrency: {group: 'only-${{ github.run_id }}'}, uses: ./.github/workflows/leaf.yml}

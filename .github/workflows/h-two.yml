@@ -1,0 +1,5 @@
+name: h two
+on: workflow_call
+jobs:
+  a: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}
+  b: {needs: a, runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{run: 'true'}]}

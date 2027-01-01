@@ -1,0 +1,25 @@
+name: h context
+on: workflow_dispatch
+jobs:
+  plain:
+    name: 'plain m=${{ matrix.n }} i=${{ strategy.job-index }} t=${{ strategy.job-total }} f=${{ strategy.fail-fast }} p=${{ strategy.max-parallel }}'
+    concurrency: 'probe-h-c-${{ matrix.n }}-${{ strategy.job-index }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: [{run: 'echo "Q ${{ toJSON(matrix) }} ${{ toJSON(strategy) }}"'}]
+  rows:
+    name: 'rows m=${{ matrix.n }} i=${{ strategy.job-index }} t=${{ strategy.job-total }} f=${{ strategy.fail-fast }} p=${{ strategy.max-parallel }}'
+    strategy: {matrix: {n: [x, y]}}
+    runs-on: "${{ strategy.job-index == 0 && 'ubuntu-latest' || 'ubuntu-24.04' }}"
+    timeout-minutes: "${{ strategy.job-total }}"
+    steps: [{run: 'true'}]
+  unnamed:
+    strategy: {matrix: {n: [x, y], m: [1]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: [{run: 'true'}, {name: 'a / b: c', run: 'true'}]
+  call:
+    name: 'call m=${{ matrix.n }} i=${{ strategy.job-index }}'
+    concurrency: 'probe-h-d-${{ matrix.n }}'
+    uses: ./.github/workflows/h-two.yml
+  call-plain: {uses: ./.github/workflows/h-two.yml}

@@ -1,0 +1,4 @@
+name: h queued
+on: workflow_dispatch
+jobs:
+  c: {concurrency: {group: probe-h-queued}, uses: ./.github/workflows/h-two-queued.yml}

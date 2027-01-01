@@ -1,5 +1,0 @@
-name: leaf group
-on: workflow_call
-concurrency: {group: 'same-${{ github.run_id }}'}
-jobs:
-  a: {runs-on: ubuntu-latest, steps: [{run: 'true'}]}
