@@ -1,0 +1,6 @@
+on: {push: {branches: [n-pre]}}
+jobs:
+  one: {runs-on: ubuntu-latest, steps: [{run: echo first}, {uses: evan-hines-js/brokkr-host-test/comp@n-act}]}
+  two: {runs-on: ubuntu-latest, steps: [{run: echo first}, {uses: evan-hines-js/brokkr-host-test/compbad@n-act}, {if: always(), run: echo after}]}
+  three: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {uses: ./x}]}
+  four: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {uses: ./z}]}

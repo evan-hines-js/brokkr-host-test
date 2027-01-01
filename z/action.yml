@@ -1,0 +1,5 @@
+name: z
+runs:
+  using: composite
+  steps:
+    - uses: ./y

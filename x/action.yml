@@ -1,4 +1,4 @@
-name: comp
+name: x
 runs:
   using: composite
   steps:

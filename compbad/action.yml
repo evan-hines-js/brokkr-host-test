@@ -1,5 +1,0 @@
-name: compbad
-runs:
-  using: composite
-  steps:
-    - uses: evan-hines-js/brokkr-host-test/bad@n-act
