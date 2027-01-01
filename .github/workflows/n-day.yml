@@ -1,6 +1,0 @@
-name: n-day
-on: workflow_dispatch
-jobs:
-  stuck: {runs-on: [self-hosted, no-such-runner], steps: [{run: echo hi}]}
-  failed: {needs: stuck, if: failure(), runs-on: ubuntu-latest, steps: [{run: echo failed}]}
-  cancelled: {needs: stuck, if: cancelled(), runs-on: ubuntu-latest, steps: [{run: echo cancelled}]}

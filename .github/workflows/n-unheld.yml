@@ -1,5 +1,0 @@
-name: n-unheld
-on: workflow_dispatch
-concurrency: {group: probe-b}
-jobs:
-  a: {runs-on: [self-hosted, no-such-runner], steps: [{run: echo a}]}

@@ -1,8 +1,0 @@
-name: n-parallel
-on: workflow_dispatch
-jobs:
-  m:
-    strategy: {max-parallel: 1, matrix: {n: [1, 2, 3]}}
-    concurrency: {group: 'probe-e-${{ matrix.n }}'}
-    runs-on: ubuntu-latest
-    steps: [{run: sleep 60}]
