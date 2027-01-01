@@ -1,0 +1,4 @@
+on: {push: {branches: [m-misc]}}
+concurrency: {group: m-same, cancel-in-progress: true}
+jobs:
+  c: {uses: ./.github/workflows/m-grouped.yml}

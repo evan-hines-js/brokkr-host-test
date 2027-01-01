@@ -1,0 +1,4 @@
+on: workflow_call
+concurrency: {group: m-same, cancel-in-progress: true}
+jobs:
+  g: {runs-on: ubuntu-latest, steps: [{run: echo}]}

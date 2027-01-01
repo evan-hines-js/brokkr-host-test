@@ -1,0 +1,7 @@
+on: {push: {branches: [m-misc]}}
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo 'needs=[${{ toJSON(needs.nope) }}] vars=[${{ toJSON(vars.NONE) }}] event=[${{ toJSON(github.event.nope) }}] env=[${{ toJSON(env.NONE) }}] matrix=[${{ toJSON(matrix.x) }}] eq=[${{ needs.nope == null }}]'

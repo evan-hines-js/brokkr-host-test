@@ -1,0 +1,3 @@
+on: {push: {branches: [m-misc]}}
+jobs:
+  s: {runs-on: ubuntu-latest, steps: [{run: sleep 300}]}
