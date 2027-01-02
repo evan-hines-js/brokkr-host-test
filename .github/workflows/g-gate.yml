@@ -1,0 +1,25 @@
+name: g-gate
+on: {push: {branches: [g-gate]}}
+permissions: {}
+jobs:
+  first: {runs-on: ubuntu-latest, steps: [{run: date +%T}]}
+  hold:
+    runs-on: ubuntu-latest
+    concurrency: g-x
+    steps: [{run: date +%T; sleep 200; date +%T}]
+  gated:
+    needs: first
+    runs-on: ubuntu-latest
+    concurrency: g-x
+    environment: g-gate
+    steps: [{run: date +%T}]
+  waiting:
+    runs-on: ubuntu-latest
+    concurrency: g-y
+    environment: g-gate
+    steps: [{run: date +%T; sleep 20}]
+  other:
+    needs: first
+    runs-on: ubuntu-latest
+    concurrency: g-y
+    steps: [{run: date +%T}]
