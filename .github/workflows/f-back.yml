@@ -1,0 +1,7 @@
+name: f-back
+on: pull_request
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.action }} ${{ github.event.before }} ${{ github.event.after }} ${{ github.event.pull_request.head.sha }}"
